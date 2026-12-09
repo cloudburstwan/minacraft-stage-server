@@ -27,11 +27,6 @@ local function set_lamp_by_number(number, state)
     peripheral.call("redstone_relay_" .. tostring(real_number), "setOutput", "front", not state)
 end
 
-local function set_lamp_by_xy(x, y, state)
-    local number = (width * y) + x
-    set_lamp_by_number(number, state)
-end
-
 local function set_full_display(state)
     local number = 0
     while number < (width * height) do
