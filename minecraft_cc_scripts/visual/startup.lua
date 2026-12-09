@@ -59,6 +59,7 @@ function receive_frame()
             for i = 1, #frame do
                 local value = string.unpack("b", split(frame)[i])
                 set_lamp_by_number(i-1, value ~= 0)
+                set_term_by_number(i-1, value ~= 0)
             end
         end
     end
