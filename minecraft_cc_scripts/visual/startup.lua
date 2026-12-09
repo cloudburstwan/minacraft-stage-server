@@ -64,6 +64,8 @@ function receive_frame()
     end
 end
 
+set_full_display(false)
+
 local function start()
     local w, error = http.websocket(wsServerUrl)
     if not w then
