@@ -20,6 +20,7 @@ function get_state(list)
         if result then break end
         result = peripheral.call("redstone_relay_" .. tostring(name), "getOutput", "front")
     end
+    print(result)
     return result
 end
 
@@ -44,18 +45,24 @@ function launch()
     close()
 end
 
+local debounce = false
+
 function wait_until_redstone_launch()
     while true do
-        os.pullEvent("redstone")
-
-        if get_state(triggers) then
+        --os.pullEvent("redstone")
+        print("alooo")
+        if get_state(triggers) and not debounce then
+            debounce = true
             launch()
+        elseif not get_state(triggers) then
+            debounce = false
         end
     end
 end
 
 parallel.waitForAny(
         function()
+            print("hiii")
             wait_until_redstone_launch()
         end
 )
