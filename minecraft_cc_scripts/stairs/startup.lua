@@ -1,21 +1,21 @@
 local stairs = {
     ["front"] = {
-        ["bottom"] = { 71, 72, 73, 74 },
-        ["extension1"] = { 59, 60, 61, 62 },
-        ["extension2"] = { 63, 64, 65, 66 },
-        ["extension3"] = { 67, 68, 69, 70 }
+        ["bottom"] = { 309, 310, 311, 312 },
+        ["extension1"] = { 313, 314, 315, 316 },
+        ["extension2"] = { 317, 318, 319, 320 },
+        ["extension3"] = { 321, 322, 323, 324 }
     },
     ["left"] = {
-        ["bottom"] = { 96, 97 },
-        ["extension1"] = { 90, 91 },
-        ["extension2"] = { 92, 93 },
-        ["extension3"] = { 94, 95 }
+        ["bottom"] = { 325, 326 },
+        ["extension1"] = { 327, 328 },
+        ["extension2"] = { 329, 330 },
+        ["extension3"] = { 331, 332 }
     },
     ["right"] = {
-        ["bottom"] = { 104, 105 },
-        ["extension1"] = { 98, 99 },
-        ["extension2"] = { 100, 101 },
-        ["extension3"] = { 102, 103 }
+        ["bottom"] = { 333, 334 },
+        ["extension1"] = { 335, 336 },
+        ["extension2"] = { 337, 338 },
+        ["extension3"] = { 339, 340 }
     }
 }
 local delay = 0.2
