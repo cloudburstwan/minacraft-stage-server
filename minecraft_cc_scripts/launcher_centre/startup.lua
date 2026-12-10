@@ -10,7 +10,7 @@ local wsServerUrl = "wss://stage.iscerbercute.com/api/v1/trigger/"
 
 function set_state(list, state)
     for _, name in ipairs(list) do
-        peripheral.call("redstone_relay_" .. tostring(name), "setOutput", "top", state)
+        peripheral.call("redstone_relay_" .. tostring(name), "setOutput", "front", state)
     end
 end
 
