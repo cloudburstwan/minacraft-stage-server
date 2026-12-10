@@ -94,3 +94,5 @@ local function start()
     ws = w
     parallel.waitForAny(receive_state)
 end
+
+start()

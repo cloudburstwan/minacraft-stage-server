@@ -32,6 +32,7 @@ local function set_full_display(state)
     while number < (width * height) do
         set_lamp_by_number(number, state)
         set_term_by_number(number, state)
+        number = number + 1
     end
 end
 
@@ -71,3 +72,5 @@ local function start()
     ws = w
     parallel.waitForAny(receive_frame)
 end
+
+start()
