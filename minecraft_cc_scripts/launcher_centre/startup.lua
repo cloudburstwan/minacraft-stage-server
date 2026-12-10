@@ -5,7 +5,7 @@ local relays = {
 }
 local triggers = { 141, 658 }
 local delay = 0.2
-local calibratedTimeTillClose = 1
+local calibratedTimeTillClose = 0.9
 local wsServerUrl = "wss://stage.iscerbercute.com/api/v1/trigger/"
 
 function set_state(list, state)
@@ -55,9 +55,39 @@ function wait_until_redstone_launch()
     end
 end
 
-parallel.waitForAny(
-        function()
-            print("hiii")
-            wait_until_redstone_launch()
+close()
+
+local ws = nil
+
+function receive_state()
+    while ws and not ws.isClosed do
+        local ok, state, isBinary = pcall(ws.receive)
+        if not ok then os.reboot() end
+
+        if state and isBinary then
+            local byte = string.byte(state, 1)
+            local id = bit32.rshift(byte, 1)
+            local bool = bit32.band(byte, 1) == 1
+            if id ~= 1 then return end
+            if bool then
+                open()
+            else
+                close()
+            end
         end
-)
+    end
+end
+
+local function start()
+    local w, error = http.websocket(wsServerUrl)
+    if not w then
+        print("Encountered an error while connecting to websocket: ", error)
+        os.sleep(60)
+        os.shutdown()
+        return
+    end
+    ws = w
+    parallel.waitForAny(receive_state, wait_until_redstone_launch)
+end
+
+start()
