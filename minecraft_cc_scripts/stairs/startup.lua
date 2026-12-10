@@ -28,22 +28,22 @@ end
 function extend(side)
     if stairs[side] == nil then return end
     set_state(stairs[side].bottom, "front", false)
-    os.sleep(0.2)
+    os.sleep(0.3)
     set_state(stairs[side].extension1, "top", true)
-    os.sleep(0.2)
+    os.sleep(0.3)
     set_state(stairs[side].extension3, "top", true)
 end
 
 function retract(side)
     if stairs[side] == nil then return end
     set_state(stairs[side].extension3, "top", false)
-    os.sleep(0.2)
+    os.sleep(0.3)
     set_state(stairs[side].extension1, "top", false)
-    os.sleep(0.2)
+    os.sleep(0.3)
     set_state(stairs[side].extension2, "top", true)
-    os.sleep(0.2)
+    os.sleep(0.3)
     set_state(stairs[side].extension2, "top", false)
-    os.sleep(0.2)
+    os.sleep(0.3)
     set_state(stairs[side].bottom, "front", true)
 end
 
