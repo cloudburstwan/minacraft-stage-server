@@ -18,9 +18,8 @@ function get_state(list)
     local result = false
     for _, name in ipairs(list) do
         if result then break end
-        result = peripheral.call("redstone_relay_" .. tostring(name), "getOutput", "front")
+        result = peripheral.call("redstone_relay_" .. tostring(name), "getInput", "front")
     end
-    print(triggers)
     print(result)
     return result
 end
@@ -46,20 +45,13 @@ function launch()
     close()
 end
 
-local debounce = false
-
 function wait_until_redstone_launch()
     while true do
-        --os.pullEvent("redstone")
+        os.pullEvent("redstone")
         print("alooo")
-        if get_state(triggers) and not debounce then
-            debounce = true
+        if get_state(triggers) then
             launch()
-        elseif not get_state(triggers) then
-            debounce = false
         end
-
-        os.sleep(delay)
     end
 end
 
