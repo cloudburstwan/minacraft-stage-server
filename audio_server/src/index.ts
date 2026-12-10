@@ -31,8 +31,11 @@ api.post("/test", (_, res) => {
 
 api.get("/", (_, res) => {
     let sourceType = "";
-    let sourceValue = "";
+    let sourceValue: string | null = null;
     switch (audioController.audioSource?.constructor.name) {
+        case undefined:
+            sourceType = "none";
+            break;
         case "FileSource":
             sourceType = "file";
             sourceValue = (audioController.audioSource as FileSource).file;
@@ -64,8 +67,11 @@ api.patch("/", express.json(), (req, res) => {
     try {
         const hasValue = (![null, undefined].includes(req.body.value)) && typeof req.body.value === "string";
 
-        let audioSource: AudioSource;
+        let audioSource: AudioSource | null;
         switch (req.body.type) {
+            case "none":
+                audioSource = null;
+                return;
             case "file":
                 if (!hasValue) throw new ReferenceError();
                 audioSource = new FileSource(req.body.value);
