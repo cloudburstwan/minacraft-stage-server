@@ -20,6 +20,7 @@ function get_state(list)
         if result then break end
         result = peripheral.call("redstone_relay_" .. tostring(name), "getOutput", "front")
     end
+    print(triggers)
     print(result)
     return result
 end
@@ -57,6 +58,8 @@ function wait_until_redstone_launch()
         elseif not get_state(triggers) then
             debounce = false
         end
+
+        os.sleep(delay)
     end
 end
 
