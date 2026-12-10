@@ -1,21 +1,21 @@
 local stairs = {
-    [front] = {
-        [bottom] = { 71, 72, 73, 74 },
-        [extension1] = { 59, 60, 61, 62 },
-        [extension2] = { 63, 64, 65, 66 },
-        [extension3] = { 67, 68, 69, 70 }
+    ["front"] = {
+        ["bottom"] = { 71, 72, 73, 74 },
+        ["extension1"] = { 59, 60, 61, 62 },
+        ["extension2"] = { 63, 64, 65, 66 },
+        ["extension3"] = { 67, 68, 69, 70 }
     },
-    [left] = {
-        [bottom] = {  },
-        [extension1] = {  },
-        [extension2] = {  },
-        [extension3] = {  }
+    ["left"] = {
+        ["bottom"] = {  },
+        ["extension1"] = {  },
+        ["extension2"] = {  },
+        ["extension3"] = {  }
     },
-    [right] = {
-        [bottom] = {  },
-        [extension1] = {  },
-        [extension2] = {  },
-        [extension3] = {  }
+    ["right"] = {
+        ["bottom"] = {  },
+        ["extension1"] = {  },
+        ["extension2"] = {  },
+        ["extension3"] = {  }
     }
 }
 
