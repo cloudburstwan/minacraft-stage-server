@@ -19,7 +19,7 @@ local stairs = {
     }
 }
 local delay = 0.2
-local wsServerUrl = "wss://stage.iscerbercute.com/api/v1/stairs/"
+local wsServerUrl = "wss://stage.iscerbercute.com/api/v1/trigger/"
 
 function set_state(list, state)
     for _, name in ipairs(list) do
@@ -65,16 +65,27 @@ function retract_all()
     )
 end
 
+function slice(tbl, first, last)
+    local sub = {}
+    for i = first, last do
+        sub[#sub+1] = tbl[i]
+    end
+    return sub
+end
+
 local ws = nil
 
 function receive_state()
     while ws and not ws.isClosed do
-        local ok, state = pcall(ws.receive)
+        local ok, state, isBinary = pcall(ws.receive)
         if not ok then os.reboot() end
 
-        if state then
-            local shouldOpen = string.unpack("b", split(state)[1])
-            if shouldOpen then
+        if state and isBinary then
+            local byte = string.byte(state, 1)
+            local id = bit32.rshift(byte, 1)
+            local bool = bit32.band(byte, 1) == 1
+            if id ~= 0 then return end
+            if bool then
                 extend_all()
             else
                 retract_all()
