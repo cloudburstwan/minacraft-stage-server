@@ -6,6 +6,7 @@ import StreamSource from "./types/StreamSource";
 import {AudioController} from "./AudioController";
 import FileSource from "./types/FileSource";
 import AudioSource from "./types/AudioSource";
+import DiscordSource from "./types/DiscordSource";
 
 const api = express();
 const wss = new WebSocketServer({ noServer: true });
@@ -44,6 +45,10 @@ api.get("/", (_, res) => {
             sourceType = "youtube";
             sourceValue = (audioController.audioSource as YouTubeSource).videoId;
             break;
+        case "DiscordSource":
+            sourceType = "discord";
+            sourceValue = (audioController.audioSource as DiscordSource).userId;
+            break;
         default:
             sourceType = "unknown";
             break;
@@ -72,6 +77,10 @@ api.patch("/", express.json(), (req, res) => {
             case "youtube":
                 if (!hasValue) throw new ReferenceError();
                 audioSource = new YouTubeSource(req.body.value);
+                break;
+            case "discord":
+                if (!hasValue) throw new ReferenceError();
+                audioSource = new DiscordSource(req.body.value);
                 break;
             default:
                 res.status(400).json({
