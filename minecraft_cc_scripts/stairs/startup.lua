@@ -1,9 +1,9 @@
 local stairs = {
     [front] = {
-        [bottom] = {  },
-        [extension1] = {  },
-        [extension2] = {  },
-        [extension3] = {  }
+        [bottom] = { 71, 72, 73, 74 },
+        [extension1] = { 59, 60, 61, 62 },
+        [extension2] = { 63, 64, 65, 66 },
+        [extension3] = { 67, 68, 69, 70 }
     },
     [left] = {
         [bottom] = {  },
@@ -21,7 +21,7 @@ local stairs = {
 
 function set_state(list, side, state)
     for _, name in ipairs(list) do
-        peripheral.call(name, "setOutput", side, not state)
+        peripheral.call("redstone_relay_" .. tostring(name), "setOutput", side, not state)
     end
 end
 
