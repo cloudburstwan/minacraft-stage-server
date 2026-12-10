@@ -19,6 +19,7 @@ local stairs = {
     }
 }
 local delay = 0.2
+local wsServerUrl = "wss://stage.iscerbercute.com/api/v1/stairs/"
 
 function set_state(list, state)
     for _, name in ipairs(list) do
@@ -35,6 +36,14 @@ function extend(side)
     set_state(stairs[side].extension3, true)
 end
 
+function extend_all()
+    parallel.waitForAll(
+            function () extend("front") end,
+            function () extend("left") end,
+            function () extend("right") end
+    )
+end
+
 function retract(side)
     if stairs[side] == nil then return end
     set_state(stairs[side].extension3, false)
@@ -48,17 +57,40 @@ function retract(side)
     set_state(stairs[side].bottom, true)
 end
 
-while true do
+function retract_all()
     parallel.waitForAll(
-        function () extend("front") end,
-        function () extend("left") end,
-        function () extend("right") end
+            function () retract("front") end,
+            function () retract("left") end,
+            function () retract("right") end
     )
-    sleep(3)
-    parallel.waitForAll(
-        function () retract("front") end,
-        function () retract("left") end,
-        function () retract("right") end
-    )
-    sleep(3)
+end
+
+local ws = nil
+
+function receive_state()
+    while ws and not ws.isClosed do
+        local ok, state = pcall(ws.receive)
+        if not ok then os.reboot() end
+
+        if state then
+            local shouldOpen = string.unpack("b", split(state)[1])
+            if shouldOpen then
+                extend_all()
+            else
+                retract_all()
+            end
+        end
+    end
+end
+
+extend_all()
+
+local function start()
+    local w, error = http.websocket(wsServerUrl)
+    if not w then
+        print("Encountered an error while connecting to websocket: ", error)
+        return
+    end
+    ws = w
+    parallel.waitForAny(receive_state)
 end
