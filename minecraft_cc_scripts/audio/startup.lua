@@ -2,7 +2,7 @@ local dfpwm = require("cc.audio.dfpwm")
 local decoder = dfpwm.make_decoder()
 
 -- The server we connect to in order to receive audio frames
-local wsServerUrl = "wss://stage.iscerbercute.com/api/v1/audio/ws"
+local wsServerUrl = "wss://stage.iscerbercute.com/api/v1/audio/"
 
 -- Discover all speakers connected to this computer
 local speakers = {}

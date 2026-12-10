@@ -1,7 +1,7 @@
 local width = 24
 local height = 12
 local offset = 250
-local wsServerUrl = "wss://stage.iscerbercute.com/api/v1/visual/ws"
+local wsServerUrl = "wss://stage.iscerbercute.com/api/v1/visual/"
 
 term.clear()
 term.setCursorPos(1,1)
@@ -47,7 +47,7 @@ local ws = nil
 
 function receive_frame()
     while ws and not ws.isClosed do
-        local ok, receive_frame = pcall(ws.receive)
+        local ok, frame = pcall(ws.receive)
         if not ok then os.reboot() end
 
         if frame then
