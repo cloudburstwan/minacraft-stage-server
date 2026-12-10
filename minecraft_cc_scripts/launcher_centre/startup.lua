@@ -5,7 +5,7 @@ local relays = {
 }
 local triggers = { 141, 658 }
 local delay = 0.2
-local calibratedTimeTillClose = 0.9
+local calibratedTimeTillClose = 0.8
 local wsServerUrl = "wss://stage.iscerbercute.com/api/v1/trigger/"
 
 function set_state(list, state)
