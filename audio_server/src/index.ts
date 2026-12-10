@@ -89,6 +89,12 @@ api.patch("/", express.json(), (req, res) => {
                 code: "MISSING_VALUE",
                 message: "The type provided requires a value!"
             });
+        } else {
+            console.error(err);
+            res.status(500).json({
+                code: "INTERNAL_SERVER_ERROR",
+                message: "An internal error occured. Please inform the sysadmin."
+            })
         }
     }
 })
