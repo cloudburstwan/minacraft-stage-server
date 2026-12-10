@@ -89,6 +89,8 @@ local function start()
     local w, error = http.websocket(wsServerUrl)
     if not w then
         print("Encountered an error while connecting to websocket: ", error)
+        os.sleep(60)
+        os.shutdown()
         return
     end
     ws = w
