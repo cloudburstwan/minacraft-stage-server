@@ -21,7 +21,7 @@ local stairs = {
 
 function set_state(list, side, state)
     for _, name in ipairs(list) do
-        peripheral.call("redstone_relay_" .. tostring(name), "setOutput", side, not state)
+        peripheral.call("redstone_relay_" .. tostring(name), "setOutput", side, state)
     end
 end
 
