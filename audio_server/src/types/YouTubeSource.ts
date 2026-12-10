@@ -1,6 +1,5 @@
 import AudioSource from "./AudioSource";
 import {FFmpeg} from "prism-media";
-import YTDlpWrap from "yt-dlp-wrap";
 import {ChildProcessWithoutNullStreams, spawn} from "node:child_process";
 
 export default class YouTubeSource extends AudioSource {
