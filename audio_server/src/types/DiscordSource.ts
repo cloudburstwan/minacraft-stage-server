@@ -158,6 +158,7 @@ export default class DiscordSource extends AudioSource {
         if (this.silenceInterval)
             clearInterval(this.silenceInterval);
         this.silenceInterval = null;
+        this.discord.destroy();
         super.stop();
     }
 }
