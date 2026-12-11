@@ -23,8 +23,8 @@ export class TimerSource extends VisualSource {
 
     override render() {
         let timeLeft = this.endsAt.getTime() - Date.now();
-        let minutes = Math.floor((timeLeft / 1000) / 60).toString().split("");
-        let seconds = ((timeLeft / 1000) % 60).toString().split("");
+        let minutes = Math.floor((timeLeft / 1000) / 60).toString().padStart(2, "0").split("");
+        let seconds = ((timeLeft / 1000) % 60).toString().padStart(2, "0").split("");
 
         let topLeft = [ [1, 3], [6, 3], [14, 3], [19, 3] ]
         let chosenNumbers = [
@@ -55,7 +55,7 @@ export class TimerSource extends VisualSource {
     }
 
     private drawNumber(bitmap: number, x: number, y: number) {
-        const totalBits = 24 * 12;
+        const totalBits = 4 * 6;
 
         for (let i = 0; i < totalBits; i++) {
             const bitPos = totalBits - 1 - i;
@@ -64,7 +64,7 @@ export class TimerSource extends VisualSource {
             const dx = i % 4;
             const dy = Math.floor(i / 4);
 
-            this.setXYZ(x + dx, y + dy, true);
+            this.setXYZ(x + dx, y + dy, isOn);
         }
     }
 }
