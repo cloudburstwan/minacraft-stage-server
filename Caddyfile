@@ -3,6 +3,10 @@
         reverse_proxy audio-server:80
     }
 
+    handle_path /api/v1/visual/* {
+        reverse_proxy visual-server:80
+    }
+
     handle_path /api/v1/trigger/* {
         reverse_proxy trigger-server:80
     }
