@@ -76,7 +76,11 @@ end
 local ws = nil
 
 function receive_state()
-    while ws and not ws.isClosed() do
+    local running = true
+    while ws and running do
+        if ws.isClosed() then
+            running = false
+        end
         local ok, state, isBinary = pcall(ws.receive)
 
         if ok and state and isBinary then
