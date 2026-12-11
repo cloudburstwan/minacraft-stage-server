@@ -21,6 +21,32 @@ api.patch("/stairs", express.json(), (req, res) => {
     res.status(201).send();
 });
 
+api.patch("/trapdoor/:location", express.json(), (req, res) => {
+    if (!["centre", "main"].includes(req.params.location)) {
+        res.status(400).json({
+            code: "INVALID_LOCATION",
+            message: "The location of the trapdoor provided can only be `centre` or `main`"
+        });
+        return;
+    }
+    if (![true, false].includes(req.body.state)) {
+        res.status(400).json({
+            code: "INVALID_STATE",
+            message: "The state of the stairs can only be `true` (extended) or `false` (retracted)."
+        });
+        return;
+    }
+
+    let id: number = ({ "centre": 1, "main": 2 } as { [key: string]: number })[req.params.location];
+
+    let payload = assemblePayload(id, req.body.state);
+    wss.clients.forEach((client) => {
+        client.send(payload, { binary: true });
+    });
+
+    res.status(201).send();
+});
+
 function assemblePayload(id: number, state: boolean) {
     if (id < 0 || id > 127)
         throw Error(`The id provided is out of range! (${id}, requires 0-127)`);
