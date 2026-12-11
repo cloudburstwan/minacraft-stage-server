@@ -64,16 +64,6 @@ end
 
 parallel.waitForAny(
     function()
-        while running do
-            play_audio()
-        end
-    end,
-    function()
-        while running do
-            receive_audio()
-        end
-    end,
-    function()
         local event = os.pullEventRaw("terminate")
         if event == "terminate" then ws.close() end
     end
