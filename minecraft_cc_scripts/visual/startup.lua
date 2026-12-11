@@ -49,7 +49,6 @@ local ws = nil
 function receive_frame()
     while ws and not ws.isClosed do
         local ok, frame = pcall(ws.receive)
-        if not ok then os.reboot() end
 
         if frame then
             for i = 0, (width * height) - 1 do
