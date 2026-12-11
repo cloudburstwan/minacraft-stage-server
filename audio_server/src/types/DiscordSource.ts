@@ -10,7 +10,6 @@ export default class DiscordSource extends AudioSource {
 
     private discord: Client;
     private vcConnection: VoiceConnection | null = null;
-    private silenceInterval: NodeJS.Timeout | null = null;
 
     constructor(userId: string) {
         super();
@@ -155,9 +154,6 @@ export default class DiscordSource extends AudioSource {
     override stop() {
         this.vcConnection?.destroy();
         this.vcConnection = null;
-        if (this.silenceInterval)
-            clearInterval(this.silenceInterval);
-        this.silenceInterval = null;
         this.discord.destroy();
         super.stop();
     }
