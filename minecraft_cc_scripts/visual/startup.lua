@@ -1,6 +1,6 @@
 local width = 24
 local height = 12
-local offset = 250
+local offset = 21
 local wsServerUrl = "wss://stage.iscerbercute.com/api/v1/visual/"
 
 term.clear()
@@ -52,10 +52,15 @@ function receive_frame()
         if not ok then os.reboot() end
 
         if frame then
-            for i = 1, #frame do
-                local value = string.unpack("b", split(frame)[i])
-                set_lamp_by_number(i-1, value ~= 0)
-                set_term_by_number(i-1, value ~= 0)
+            for i = 0, width + height do
+                local byteIdx = math.floor(i / 8) + 1
+                local bitOffset = 7 - (i % 8)
+
+                local byteVal = string.byte(frame, byteIdx) or 0
+                local isOn = bit32.band(bit32.rshift(byteVal, bitOffset), 1) == 1
+
+                set_lamp_by_number(i-1, isOn)
+                set_term_by_number(i-1, isOn)
             end
         end
     end
