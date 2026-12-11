@@ -62,7 +62,6 @@ local ws = nil
 function receive_state()
     while ws and not ws.isClosed do
         local ok, state, isBinary = pcall(ws.receive)
-        if not ok then os.reboot() end
 
         if state and isBinary then
             local byte = string.byte(state, 1)
