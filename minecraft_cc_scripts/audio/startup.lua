@@ -49,9 +49,9 @@ end
 
 -- Receive audio from the WS server
 local function receive_audio()
-    while running and ws and not ws.isClosed() do
-        local chunk = ws.receive()
-        if chunk then
+    while running and ws do
+        local ok, chunk = pcall(ws.receive())
+        if ok then
             table.insert(audioBuffer, chunk)
             if #audioBuffer > MAX_BUFFER_SIZE then
                 table.remove(audioBuffer, 1)
@@ -63,6 +63,16 @@ local function receive_audio()
 end
 
 parallel.waitForAny(
+    function()
+        while running do
+            play_audio()
+        end
+    end,
+    function()
+        while running do
+            receive_audio()
+        end
+    end,
     function()
         local event = os.pullEventRaw("terminate")
         if event == "terminate" then ws.close() end
