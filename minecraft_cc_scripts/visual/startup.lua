@@ -47,23 +47,22 @@ end
 local ws = nil
 
 function receive_frame()
-    local running = true
-    while ws and running do
-        if ws.isClosed() then
-            running = false
-        end
-        local ok, frame = pcall(ws.receive)
+    while ws do
+        local ok, frame, isBinary = pcall(ws.receive)
+        if not ok then
+            ws = nil
+        else
+            if frame then
+                for i = 0, (width * height) - 1 do
+                    local byteIdx = math.floor(i / 8) + 1
+                    local bitOffset = 7 - (i % 8)
 
-        if frame then
-            for i = 0, (width * height) - 1 do
-                local byteIdx = math.floor(i / 8) + 1
-                local bitOffset = 7 - (i % 8)
+                    local byteVal = string.byte(frame, byteIdx) or 0
+                    local isOn = bit32.band(bit32.rshift(byteVal, bitOffset), 1) == 1
 
-                local byteVal = string.byte(frame, byteIdx) or 0
-                local isOn = bit32.band(bit32.rshift(byteVal, bitOffset), 1) == 1
-
-                set_lamp_by_number(i, isOn)
-                set_term_by_number(i, isOn)
+                    set_lamp_by_number(i, isOn)
+                    set_term_by_number(i, isOn)
+                end
             end
         end
     end

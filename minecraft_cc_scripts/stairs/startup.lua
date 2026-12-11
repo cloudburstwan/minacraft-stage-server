@@ -76,22 +76,21 @@ end
 local ws = nil
 
 function receive_state()
-    local running = true
-    while ws and running do
-        if ws.isClosed() then
-            running = false
-        end
+    while ws do
         local ok, state, isBinary = pcall(ws.receive)
-
-        if ok and state and isBinary then
-            local byte = string.byte(state, 1)
-            local id = bit32.rshift(byte, 1)
-            local bool = bit32.band(byte, 1) == 1
-            if id == 0 then
-                if bool then
-                    extend_all()
-                else
-                    retract_all()
+        if not ok then
+            ws = nil
+        else
+            if ok and state and isBinary then
+                local byte = string.byte(state, 1)
+                local id = bit32.rshift(byte, 1)
+                local bool = bit32.band(byte, 1) == 1
+                if id == 0 then
+                    if bool then
+                        extend_all()
+                    else
+                        retract_all()
+                    end
                 end
             end
         end
