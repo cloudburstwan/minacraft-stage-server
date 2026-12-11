@@ -1,0 +1,31 @@
+{
+  "name": "visual_server",
+  "version": "1.0.0",
+  "description": "Visual (screen) server for Minecraft Stage",
+  "homepage": "https://github.com/cloudburstwan/minacraft-stage-server#readme",
+  "bugs": {
+    "url": "https://github.com/cloudburstwan/minacraft-stage-server/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cloudburstwan/minacraft-stage-server.git"
+  },
+  "license": "MIT",
+  "author": "Cloudburst",
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "gifuct-js": "^2.1.2",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "typescript": "^7.0.2"
+  }
+}
