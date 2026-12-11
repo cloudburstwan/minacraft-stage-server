@@ -1,9 +1,9 @@
 local relays = {
-    ["out"] = { 76, 77, 80, 81 },
-    ["up"] = { 34, 75, 78, 79 },
-    ["launch"] = { 130, 131, 132, 133 }
+    ["out"] = { 345, 346, 347, 348 },
+    ["up"] = { 349, 350, 351, 352 },
+    ["launch"] = { 341, 342, 343, 344 }
 }
-local triggers = { 141, 658 }
+local triggers = { 353, 354 }
 local delay = 0.2
 local calibratedTimeTillClose = 0.8
 local wsServerUrl = "wss://stage.iscerbercute.com/api/v1/trigger/"
