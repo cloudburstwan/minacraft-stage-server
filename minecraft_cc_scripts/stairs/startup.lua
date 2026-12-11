@@ -76,18 +76,19 @@ end
 local ws = nil
 
 function receive_state()
-    while ws and not ws.isClosed do
+    while ws and not ws.isClosed() do
         local ok, state, isBinary = pcall(ws.receive)
 
         if ok and state and isBinary then
             local byte = string.byte(state, 1)
             local id = bit32.rshift(byte, 1)
             local bool = bit32.band(byte, 1) == 1
-            if id ~= 0 then return end
-            if bool then
-                extend_all()
-            else
-                retract_all()
+            if id == 0 then
+                if bool then
+                    extend_all()
+                else
+                    retract_all()
+                end
             end
         end
     end
@@ -96,7 +97,7 @@ end
 extend_all()
 
 local function start()
-    local w, error = http.websocket(wsServerUrl)
+    local w, error = http.websocket(wsServerUrl, { binary = true })
     if not w then
         print("Encountered an error while connecting to websocket: ", error)
         os.sleep(60)
@@ -107,4 +108,7 @@ local function start()
     parallel.waitForAny(receive_state)
 end
 
-start()
+while true do
+    start()
+    os.sleep(5)
+end

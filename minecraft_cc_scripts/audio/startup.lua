@@ -49,7 +49,7 @@ end
 
 -- Receive audio from the WS server
 local function receive_audio()
-    while running and ws and not ws.isClosed do
+    while running and ws and not ws.isClosed() do
         local chunk = ws.receive()
         if chunk then
             table.insert(audioBuffer, chunk)
@@ -80,7 +80,7 @@ parallel.waitForAny(
 )
 
 local function start()
-    local w, error = http.websocket(wsServerUrl)
+    local w, error = http.websocket(wsServerUrl, { binary = true })
     if not w then
         print("Encountered an error while connecting to websocket: ", error)
         os.sleep(60)
@@ -92,4 +92,7 @@ local function start()
     parallel.waitForAny(play_audio, receive_audio)
 end
 
-start()
+while true do
+    start()
+    os.sleep(5)
+end

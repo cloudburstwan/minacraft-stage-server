@@ -47,7 +47,7 @@ end
 local ws = nil
 
 function receive_frame()
-    while ws and not ws.isClosed do
+    while ws and not ws.isClosed() do
         local ok, frame = pcall(ws.receive)
 
         if frame then
@@ -79,4 +79,7 @@ local function start()
     parallel.waitForAny(receive_frame)
 end
 
-start()
+while true do
+    start()
+    os.sleep(5)
+end

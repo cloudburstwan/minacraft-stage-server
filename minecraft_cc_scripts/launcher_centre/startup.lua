@@ -60,25 +60,26 @@ close()
 local ws = nil
 
 function receive_state()
-    while ws and not ws.isClosed do
+    while ws and not ws.isClosed() do
         local ok, state, isBinary = pcall(ws.receive)
 
         if state and isBinary then
             local byte = string.byte(state, 1)
             local id = bit32.rshift(byte, 1)
             local bool = bit32.band(byte, 1) == 1
-            if id ~= 1 then return end
-            if bool then
-                open()
-            else
-                close()
+            if id == 1 then
+                if bool then
+                    open()
+                else
+                    close()
+                end
             end
         end
     end
 end
 
 local function start()
-    local w, error = http.websocket(wsServerUrl)
+    local w, error = http.websocket(wsServerUrl, { binary = true })
     if not w then
         print("Encountered an error while connecting to websocket: ", error)
         os.sleep(60)
@@ -89,4 +90,7 @@ local function start()
     parallel.waitForAny(receive_state, wait_until_redstone_launch)
 end
 
-start()
+while true do
+    start()
+    os.sleep(5)
+end
